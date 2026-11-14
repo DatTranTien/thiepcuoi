@@ -1,0 +1,302 @@
+/* ==================================================================
+   💌 Trang tỏ tình / cầu hôn — thiết kế cho điện thoại trước
+   ================================================================== */
+:root {
+  --night-1: #12091f;
+  --night-2: #2a0f3a;
+  --night-3: #4a1747;
+  --rose: #ff7aa2;
+  --rose-2: #ff9dbb;
+  --pink: #ffd1de;
+  --gold: #f0cf86;
+  --gold-2: #c99a45;
+  --cream: #fff7f0;
+  --ink: #3b2232;
+  --glass: rgba(255, 255, 255, .08);
+  --glass-line: rgba(255, 255, 255, .16);
+  --script: 'Allura', cursive;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cream);
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--night-3) 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, #3b0f3d 0%, transparent 60%),
+    linear-gradient(180deg, var(--night-2), var(--night-1));
+  background-attachment: fixed;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  font-variant-numeric: lining-nums;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* ---------- Khung cảnh ---------- */
+#app { position: relative; z-index: 1; height: 100%; }
+.scene {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 14px; text-align: center; overscroll-behavior: contain;
+  padding: calc(var(--safe-t) + 54px) 20px calc(var(--safe-b) + 28px);
+  opacity: 0; visibility: hidden;
+  transform: translateY(26px) scale(.985);
+  transition: opacity .7s ease, transform .8s var(--ease), visibility .7s;
+  overflow-y: auto; overflow-x: hidden;
+}
+.scene.active { opacity: 1; visibility: visible; transform: none; }
+/* Căn giữa theo chiều dọc nhưng vẫn cuộn được khi nội dung dài hơn màn hình */
+.scene::before, .scene::after { content: ''; flex: 1 0 0; }
+.scene > * { max-width: 420px; width: 100%; }
+
+.eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); padding-left: .32em; }
+.script { font-family: var(--script); font-weight: 400; line-height: 1.15; }
+h1.script { font-size: clamp(46px, 13vw, 64px); color: #fff; text-shadow: 0 6px 30px rgba(255, 122, 162, .45); }
+.title { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 6.6vw, 30px); line-height: 1.3; text-wrap: balance; }
+.lead { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 5.6vw, 24px); line-height: 1.5; text-wrap: balance; }
+.muted { color: rgba(255, 247, 240, .65); font-size: 14px; text-wrap: balance; }
+.tap-hint { animation: pulseText 2s ease-in-out infinite; }
+@keyframes pulseText { 50% { opacity: .45; } }
+
+/* ---------- Nút ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 14px 28px; border-radius: 999px;
+  font-size: 16px; font-weight: 500;
+  transition: transform .3s var(--ease), box-shadow .3s, background .3s, opacity .3s;
+  user-select: none; -webkit-user-select: none;
+}
+.btn:active { transform: scale(.96); }
+.btn-rose {
+  background: linear-gradient(135deg, #ff8fb1, #ff5c8d 55%, #e8457a);
+  color: #fff; box-shadow: 0 14px 34px -12px rgba(255, 92, 141, .8), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.btn-ghost { background: var(--glass); border: 1px solid var(--glass-line); color: var(--cream); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* ---------- Thanh tiến trình kiểu "story" ---------- */
+.progress {
+  position: fixed; z-index: 5; left: 16px; right: 64px; top: calc(var(--safe-t) + 18px);
+  display: flex; gap: 5px; transition: opacity .5s;
+}
+.progress.off { opacity: 0; }
+.progress i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .18); overflow: hidden; position: relative; }
+.progress i::after { content: ''; position: absolute; inset: 0; background: var(--rose-2); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.progress i.done::after { transform: scaleX(1); }
+
+.music-btn {
+  position: fixed; z-index: 6; right: 14px; top: calc(var(--safe-t) + 6px);
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(8px);
+}
+.music-btn.playing svg { animation: spin 4s linear infinite; }
+.music-btn:not(.playing)::after { content: ''; position: absolute; width: 22px; height: 1.6px; background: currentColor; transform: rotate(-45deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==================================================================
+   1. KHOÁ MẬT MÃ
+   ================================================================== */
+.lock-icon {
+  width: 92px !important; height: 92px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .25), rgba(255, 122, 162, .25) 60%, transparent);
+  border: 1px solid var(--glass-line);
+  font-size: 44px; margin-bottom: 4px;
+  animation: floaty 3s ease-in-out infinite;
+}
+@keyframes floaty { 50% { transform: translateY(-8px) rotate(-4deg); } }
+.pin { display: flex; justify-content: center; gap: 18px; margin-top: 10px; }
+.pin i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .55); transition: background .2s, transform .2s, border-color .2s; }
+.pin i.on { background: var(--rose-2); border-color: var(--rose-2); transform: scale(1.15); }
+.pin.shake { animation: shake .45s; }
+.pin.ok i { background: #7ee0a4; border-color: #7ee0a4; }
+@keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+.pin-msg { min-height: 22px; font-size: 14px; color: var(--pink); }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 300px) !important; }
+.keypad button {
+  height: 64px; border-radius: 50%; width: 64px; justify-self: center;
+  font-size: 26px; font-weight: 300;
+  background: var(--glass); border: 1px solid var(--glass-line);
+  transition: background .15s, transform .15s;
+}
+.keypad button:active { background: rgba(255, 157, 187, .35); transform: scale(.92); }
+.keypad button.fn { background: none; border: 0; font-size: 22px; }
+
+/* ==================================================================
+   2. TIN NHẮN
+   ================================================================== */
+.phone {
+  display: flex; flex-direction: column;
+  height: min(76svh, 600px);
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--glass-line);
+  border-radius: 28px; overflow: hidden;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7);
+}
+.phone-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--glass-line); text-align: left; }
+.phone-head b { display: block; font-weight: 600; font-size: 15.5px; }
+.phone-head small { font-size: 12px; color: rgba(255, 255, 255, .6); }
+.dot-online { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 4px; vertical-align: 1px; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: linear-gradient(135deg, #ff9dbb, #c85dff); font-weight: 600; font-size: 18px;
+}
+.avatar::after { content: attr(data-initial); }
+.messages { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+.bubble {
+  max-width: 80%; padding: 10px 14px; border-radius: 20px; font-size: 15.5px; line-height: 1.45; text-align: left;
+  animation: pop .35s var(--ease) both; word-break: break-word;
+}
+.bubble.them { align-self: flex-start; background: rgba(255, 255, 255, .92); color: var(--ink); border-bottom-left-radius: 6px; }
+.bubble.me { align-self: flex-end; background: linear-gradient(135deg, #ff8fb1, #ff5c8d); color: #fff; border-bottom-right-radius: 6px; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.92); } }
+.typing { align-self: flex-start; display: flex; gap: 4px; padding: 14px 16px; border-radius: 20px; border-bottom-left-radius: 6px; background: rgba(255, 255, 255, .92); animation: pop .3s var(--ease) both; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #b9a3b2; animation: typing 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+.replies { display: flex; gap: 8px; padding: 12px 14px calc(14px); border-top: 1px solid var(--glass-line); min-height: 74px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.replies .btn { min-height: 44px; padding: 10px 18px; font-size: 15px; animation: pop .4s var(--ease) both; }
+
+/* ==================================================================
+   3. CÂU ĐỐ
+   ================================================================== */
+.card {
+  background: rgba(255, 255, 255, .07); border: 1px solid var(--glass-line); border-radius: 26px;
+  padding: 26px 20px 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7);
+}
+.quiz-step { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.quiz h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 6.8vw, 30px); line-height: 1.3; margin: 8px 0 20px; text-wrap: balance; }
+.options { display: grid; gap: 10px; }
+.option {
+  width: 100%; min-height: 54px; padding: 12px 18px; border-radius: 16px; text-align: left;
+  background: rgba(255, 255, 255, .08); border: 1px solid var(--glass-line); font-size: 16px;
+  display: flex; align-items: center; gap: 12px;
+  transition: background .25s, border-color .25s, transform .2s, opacity .3s;
+  animation: pop .4s var(--ease) both;
+}
+.option b { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .12); font-size: 13px; }
+.option:active { transform: scale(.98); }
+.option.right { background: rgba(126, 224, 164, .22); border-color: #7ee0a4; }
+.option.wrong { background: rgba(255, 122, 162, .22); border-color: var(--rose); }
+.option.dim { opacity: .4; }
+.quiz-reply { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--pink); animation: pop .4s var(--ease) both; text-wrap: balance; }
+.quiz .btn { margin-top: 18px; width: 100%; }
+
+/* ==================================================================
+   4. KỶ NIỆM — chồng ảnh polaroid
+   ================================================================== */
+.stack { position: relative; width: min(74vw, 300px) !important; aspect-ratio: 3 / 3.9; margin: 14px 0 10px; }
+.polaroid {
+  position: absolute; inset: 0; background: #fffdf8; border-radius: 6px;
+  padding: 12px 12px 0; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7);
+  transform: rotate(var(--r, 0deg)); touch-action: none; cursor: grab;
+  transition: transform .5s var(--ease), opacity .5s;
+  display: flex; flex-direction: column;
+}
+.polaroid img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 2px; pointer-events: none; background: #eee; }
+.polaroid span { font-family: var(--script); color: var(--ink); font-size: clamp(26px, 7.5vw, 32px); line-height: 1; padding: 12px 4px 14px; }
+.polaroid.dragging { transition: none; cursor: grabbing; }
+.memories-end { display: grid; gap: 18px; animation: pop .6s var(--ease) both; }
+
+/* ==================================================================
+   5. CÀO THẺ
+   ================================================================== */
+.scratch {
+  position: relative; width: min(86vw, 360px) !important; aspect-ratio: 1.35;
+  border-radius: 22px; overflow: hidden; margin: 8px 0;
+  box-shadow: 0 30px 70px -26px rgba(0, 0, 0, .8), 0 0 0 1px rgba(240, 207, 134, .4);
+}
+.scratch-secret {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(circle at 50% 40%, #fff, var(--cream) 60%, #ffe3ec);
+}
+.scratch-secret span { font-size: clamp(48px, 14vw, 64px); color: #e8457a; text-shadow: 0 4px 20px rgba(232, 69, 122, .25); }
+#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; transition: opacity .8s; cursor: crosshair; }
+#scratchCanvas.cleared { opacity: 0; pointer-events: none; }
+
+/* ==================================================================
+   6. CẦU HÔN — hộp nhẫn
+   ================================================================== */
+.ringbox { position: relative; width: 150px !important; height: 150px; margin-bottom: 8px; perspective: 600px; }
+.rb-base {
+  position: absolute; left: 15px; right: 15px; bottom: 6px; height: 62px; border-radius: 12px 12px 16px 16px;
+  background: linear-gradient(180deg, #c2185b, #7d0f3b); box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .7), inset 0 2px 0 rgba(255, 255, 255, .25);
+}
+.rb-cushion { position: absolute; left: 12px; right: 12px; top: 8px; height: 22px; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #f8bbd0, #d81b60); }
+.rb-lid {
+  position: absolute; left: 15px; right: 15px; bottom: 60px; height: 40px; border-radius: 16px 16px 6px 6px;
+  background: linear-gradient(180deg, #e91e63, #ad1457); transform-origin: bottom center;
+  transition: transform 1s cubic-bezier(.3, 1.6, .5, 1); z-index: 2;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3);
+}
+.rb-ring { position: absolute; left: 50%; bottom: 34px; width: 74px; margin-left: -37px; opacity: 0; transform: translateY(20px) scale(.6); transition: transform .9s var(--ease) .5s, opacity .6s .5s; z-index: 1; filter: drop-shadow(0 0 12px rgba(255, 241, 193, .8)); }
+.ringbox.open .rb-lid { transform: rotateX(-115deg); }
+.ringbox.open .rb-ring { opacity: 1; transform: translateY(-22px) scale(1); }
+.sparkle { position: absolute; color: #fff1c1; opacity: 0; font-size: 18px; text-shadow: 0 0 10px #fff1c1; }
+.ringbox.open .sparkle { animation: twinkle 1.6s ease-in-out 1.2s infinite; }
+.s1 { left: 22px; top: 22px; } .s2 { right: 18px; top: 34px; animation-delay: 1.6s !important; } .s3 { left: 50%; top: 0; animation-delay: 2s !important; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.1); } }
+.question { font-size: clamp(44px, 12.5vw, 60px); color: #fff; text-wrap: balance; text-shadow: 0 6px 30px rgba(255, 122, 162, .5); margin-bottom: 10px; }
+.answers { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 150px; }
+.btn-yes { min-width: 200px; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; animation: glow 2s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 14px 44px -8px rgba(255, 92, 141, 1), inset 0 1px 0 rgba(255, 255, 255, .35); } }
+.btn-no { min-width: 140px; transition: left .35s var(--ease), top .35s var(--ease), transform .3s, opacity .3s; z-index: 4; }
+.btn-no.runaway { position: fixed; }
+
+/* ==================================================================
+   7. ĂN MỪNG
+   ================================================================== */
+.scene[data-scene="yes"] { padding-top: calc(var(--safe-t) + 40px); }
+.yes-ring { font-size: 64px; line-height: 1; animation: bounceIn 1s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes bounceIn { from { transform: scale(0) rotate(-30deg); opacity: 0; } }
+.yes-title { animation: pop .8s var(--ease) .2s both; text-wrap: balance; }
+.yes-time { font-size: 13px; color: var(--gold); letter-spacing: .08em; animation: pop .8s var(--ease) .35s both; }
+.letter {
+  position: relative; margin-top: 6px; padding: 24px 22px 20px; border-radius: 6px; text-align: left;
+  background: var(--cream); color: var(--ink);
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, .8);
+  animation: pop .9s var(--ease) .5s both;
+}
+.letter::before { content: '💌'; position: absolute; top: -18px; right: 18px; font-size: 30px; }
+.letter p { font-family: var(--serif); font-size: 18.5px; line-height: 1.6; white-space: pre-line; text-wrap: pretty; }
+.letter .signature { font-family: var(--script); font-size: 34px; text-align: right; color: #e8457a; margin-top: 6px; }
+.yes-actions { display: grid; gap: 10px; animation: pop .8s var(--ease) .8s both; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; z-index: 20; left: 50%; bottom: calc(var(--safe-b) + 24px);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 12px 22px; border-radius: 999px; background: rgba(20, 10, 30, .9); border: 1px solid var(--glass-line);
+  font-size: 14px; transition: opacity .3s, transform .4s var(--ease); max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Màn hình thấp (điện thoại nhỏ / ngang) ---------- */
+@media (max-height: 700px) {
+  .scene { gap: 10px; padding-top: calc(var(--safe-t) + 48px); }
+  .lock-icon { width: 72px !important; height: 72px; font-size: 34px; }
+  .keypad { gap: 8px; }
+  .keypad button { width: 56px; height: 56px; font-size: 22px; }
+  h1.script { font-size: 44px; }
+  .ringbox { transform: scale(.85); margin: -10px 0 -6px; }
+}
+@media (min-width: 760px) {
+  .scene { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

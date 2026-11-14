@@ -74,3 +74,17 @@ python3 -m http.server 8080
 - **GitHub Pages / Vercel / Cloudflare Pages:** đẩy thư mục lên và triển khai dưới dạng trang tĩnh.
 
 > Ảnh mẫu đang dùng lấy từ Unsplash, chỉ để xem thử. Nhớ thay bằng ảnh cưới của hai bạn.
+
+## 💌 Trang tỏ tình / cầu hôn bí mật
+
+Nằm ở thư mục [`thu-cho-em-x7k2/`](thu-cho-em-x7k2/). Sau khi đưa lên mạng, địa chỉ của trang là:
+
+```
+https://<tên-miền-của-bạn>/thu-cho-em-x7k2/
+```
+
+- Trang **không có liên kết từ thiệp cưới** và **không hiện trên Google** (`noindex`). Chỉ người có link mới vào được.
+- **Sửa nội dung** trong [`thu-cho-em-x7k2/config.js`](thu-cho-em-x7k2/config.js): mật mã, tin nhắn, câu đố, ảnh kỷ niệm, câu cầu hôn, lá thư.
+- **Mật mã** mặc định là `2712` (ngày cưới 27/12). Để `passcode: ''` thì bỏ khoá.
+- Muốn đổi địa chỉ cho khó đoán hơn, đổi tên thư mục `thu-cho-em-x7k2`.
+- **Các bước:** nhập mật mã → tin nhắn → câu đố → lật ảnh kỷ niệm → cào thẻ → hộp nhẫn và câu hỏi (nút "Không" sẽ chạy trốn) → pháo hoa và lá thư.
