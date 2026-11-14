@@ -11,10 +11,15 @@
   <meta property="og:image" content="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1200&q=80&auto=format&fit=crop">
   <meta name="theme-color" content="#7A161B">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%237A161B'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23E9D3A1' font-family='serif'%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Allura&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <!-- Tải trước font dùng ngay trên phong bì & trang bìa để trang hiện mượt, không giật -->
+  <link rel="preload" href="fonts/allura-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/allura-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body class="locked">
 
@@ -23,6 +28,7 @@
     <div class="env-lanterns" aria-hidden="true">
       <span class="lantern l1"></span><span class="lantern l2"></span>
     </div>
+    <div class="env-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="env-heading">
       <p class="env-kicker">Thiệp mời cưới</p>
       <p class="env-guest"><span data-bind="groom.name"></span> &amp; <span data-bind="bride.name"></span></p>
@@ -321,8 +327,8 @@
   <div class="toast" id="toast" role="status"></div>
   <audio id="bgm" loop preload="none"></audio>
 
-  <script src="js/config.js?v=6"></script>
-  <script src="js/lunar.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/config.js?v=12"></script>
+  <script src="js/lunar.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>

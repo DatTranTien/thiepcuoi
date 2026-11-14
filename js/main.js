@@ -305,6 +305,9 @@
       info.innerHTML = `<div><b>${esc(g.place)}</b><span>${esc(g.address)}</span></div>
         <a class="btn btn-red" href="${mapsLink(g.address)}" target="_blank" rel="noopener">${svg(ICON_PIN, 'width="16" height="16"')} Mở Google Maps</a>`;
       $$('button', tabs).forEach((b, j) => b.classList.toggle('active', j === i));
+      // Trên điện thoại các tab cuộn ngang: đưa tab đang chọn vào giữa (không cuộn cả trang)
+      const btn = $$('button', tabs)[i];
+      tabs.scrollTo({ left: btn.offsetLeft - (tabs.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
     };
     tabs.innerHTML = groups.map((g) => `<button type="button">${esc(g.titles.join(' · '))}</button>`).join('');
     $$('button', tabs).forEach((b, i) => { b.onclick = () => select(i); });
@@ -475,6 +478,30 @@
     onScroll();
     toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
+    // Cuộn tới mục: các phần chưa dựng (content-visibility) có chiều cao ước lượng,
+    // nên sau khi cuộn xong thì căn lại một lần cho đúng vị trí.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      const target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      const go = (behavior) => {
+        const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        scrollTo({ top: target.getBoundingClientRect().top + scrollY - pad, behavior });
+      };
+      go(reduceMotion ? 'auto' : 'smooth');
+      let last = -1, tries = 0;
+      const fix = () => {
+        const top = Math.round(target.getBoundingClientRect().top);
+        if (top === last || ++tries > 8) return; // đã đứng yên
+        last = top;
+        go('auto');
+        setTimeout(fix, 250);
+      };
+      setTimeout(fix, reduceMotion ? 50 : 900);
+    });
+
     $('#navToggle').onclick = () => {
       const open = bar.classList.toggle('menu-open');
       document.body.style.overflow = open ? 'hidden' : '';
@@ -613,15 +640,15 @@
         document.body.classList.remove('locked');
         document.body.classList.add('opened');
         petals();
-      }, 2300);
-      setTimeout(() => screen.remove(), 3700);
+      }, 2000);
+      setTimeout(() => screen.remove(), 3300);
     };
-    // Tự mở thiệp: đợi font tải xong (tối đa 1.5s) để chữ hiện đẹp, ngắm phong bì 1 nhịp rồi mở.
-    // Khách chạm vào phong bì thì mở luôn, không phải chờ.
+    // Tự mở thiệp sau ~1 giây (vừa đủ để phong bì hiện lên + vệt sáng lướt qua).
+    // Nếu font tải chậm thì chờ thêm tối đa 0.6s để tên hiển thị đẹp. Chạm vào phong bì → mở ngay.
     env.addEventListener('click', open);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))])
-      .then(() => setTimeout(open, reduceMotion ? 300 : 1400));
+    Promise.all([wait(reduceMotion ? 300 : 1000), Promise.race([fontsReady, wait(1600)])]).then(open);
   }
 
   /* ==================================================================
