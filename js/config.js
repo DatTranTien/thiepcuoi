@@ -17,7 +17,7 @@ window.WEDDING = {
     order: 'Trưởng nam',               // Trưởng nam / Thứ nam / Út nam…
     photo: U('1550005809-91ad75fb315f', 900),
     photoPosition: '70% 30%',          // Căn vị trí khung ảnh (tuỳ chọn)
-    bio: 'Một chàng kỹ sư trầm tính, mê những chuyến đi xa, ly cà phê sớm mai và — hơn hết thảy — nụ cười của cô ấy.',
+    bio: 'Chàng nhân viên y tế điềm đạm, quen với những ca trực dài và nhịp sống hối hả nơi bệnh viện — nhưng chỉ cần nghĩ đến nụ cười của cô ấy là bao mệt mỏi đều tan biến.',
     father: 'Trần Văn Hùng',
     mother: 'Nguyễn Thị Lan',
     address: 'Số 18 Phan Đình Phùng, Ba Đình, Hà Nội',
@@ -30,7 +30,7 @@ window.WEDDING = {
     order: 'Thứ nữ',
     photo: U('1525258946800-98cfd641d0de', 900),
     photoPosition: '50% 40%',
-    bio: 'Cô giáo nhỏ yêu hoa, yêu thơ và những buổi chiều mưa Hà Nội — người đã chọn cùng anh viết tiếp câu chuyện trăm năm.',
+    bio: 'Cô nhân viên y tế dịu dàng và tận tụy — cùng khoác chiếc áo blouse trắng như anh, dù mỗi người một nơi làm việc — người đã chọn cùng anh viết tiếp câu chuyện trăm năm.',
     father: 'Lê Minh Đức',
     mother: 'Phạm Thị Hoa',
     address: 'Số 7 Ngõ Huế, Hai Bà Trưng, Hà Nội',

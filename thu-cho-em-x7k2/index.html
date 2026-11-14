@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // Link mở không có dấu "/" cuối (vd: .../thu-cho-em-x7k2) thì các file style.css, app.js
+    // bị tìm sai chỗ → trang mất giao diện. Tự thêm "/" trước khi tải bất cứ thứ gì.
+    (function (l) {
+      if (!/\/$/.test(l.pathname) && !/\.html?$/.test(l.pathname)) {
+        l.replace(l.pathname + '/' + l.search + l.hash);
+      }
+    })(location);
+  </script>
   <!-- Trang bí mật: không cho Google tìm thấy -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>💌 Có thư cho em</title>
