@@ -29,11 +29,11 @@ window.PROPOSAL = {
   /* 3. CÂU ĐỐ — answer là vị trí đáp án đúng (bắt đầu từ 0) */
   quiz: [
     {
-      q: 'Lần đầu tiên mình gặp nhau là ở đâu?',
-      options: ['Hiệu sách nhỏ', 'Quán cà phê', 'Trong giấc mơ của anh'],
+      q: 'Mình biết đến nhau lần đầu ở đâu?',
+      options: ['TikTok', 'Facebook', 'Trong giấc mơ của anh'],
       answer: 0,
-      right: 'Chuẩn luôn! Hôm đó anh nhường em cuốn sách, nhưng trái tim thì anh giữ lại 📚',
-      wrong: 'Sai rồi nha, là hiệu sách nhỏ đó! Nhưng thôi, anh vẫn yêu em 😝',
+      right: 'Chuẩn luôn! Một lần lướt TikTok mà anh "lướt" thẳng vào tim em luôn 📱💕',
+      wrong: 'Sai rồi nha, là TikTok đó! Nhưng thôi, anh vẫn yêu em 😝',
     },
     {
       q: 'Điều anh thích nhất ở em là gì?',
