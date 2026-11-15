@@ -6,22 +6,19 @@ const IMG = (id, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=8
 
 window.PROPOSAL = {
   to: 'Phương Anh',
-  from: 'Quang',
+  from: 'iu',
 
   /* 1. KHOÁ MẬT MÃ — 4 chữ số. Để '' nếu không muốn khoá. */
-  passcode: '2712',
-  passHint: 'Gợi ý: ngày cưới của tụi mình (ngày + tháng) 💍',
+  passcode: '1505',
+  passHint: 'Gợi ý: ngày tỏ tình của tụi mình (ngày + tháng) 🌹',
 
   /* Nhạc nền (đặt file vào thư mục music/ ở gốc). Để '' nếu không dùng. */
-  music: '../music/nhac-nen.mp3',
+  music: '../music/thanhtan.m4a',
 
   /* 2. TIN NHẮN — hiện lần lượt như đang nhắn tin */
   chat: [
     '{to} ơi 👋',
-    'Em đang làm gì đó?',
     'Anh có chuyện này muốn nói với em…',
-    'Mà nói trực tiếp thì anh run quá 😳',
-    'Nên anh làm hẳn một trang web luôn nè 🙈',
   ],
   chatReplies: ['Anh nói đi 🙈', 'Gì vậy anh? 🤔'],
   chatAfter: 'Từ từ đã… em trả lời giúp anh vài câu hỏi trước nha 😝',
@@ -29,40 +26,45 @@ window.PROPOSAL = {
   /* 3. CÂU ĐỐ — answer là vị trí đáp án đúng (bắt đầu từ 0) */
   quiz: [
     {
-      q: 'Mình biết đến nhau lần đầu ở đâu?',
-      options: ['TikTok', 'Facebook', 'Trong giấc mơ của anh'],
+      q: 'Lần đầu tiên mình gặp nhau là ở đâu?',
+      options: ['Tealove ☕', 'Sân vận động 🏟️', 'Siêu thị lúc 10 giờ đêm 🛒'],
       answer: 0,
-      right: 'Chuẩn luôn! Một lần lướt TikTok mà anh "lướt" thẳng vào tim em luôn 📱💕',
-      wrong: 'Sai rồi nha, là TikTok đó! Nhưng thôi, anh vẫn yêu em 😝',
+      right: 'Đúng rồi! Hôm đó em hẹn anh ở Tealove — và anh không biết rằng cái buổi tối đó lại thay đổi mọi thứ 🍵🥹',
+      wrong: 'Sai rồi nha! Là Tealove đó — hôm đó chính em hẹn anh, chứ không phải tình cờ gì đâu 🍵💕',
     },
     {
-      q: 'Điều anh thích nhất ở em là gì?',
-      options: ['Nụ cười', 'Đôi mắt', 'Tất cả'],
-      answer: 2,
-      right: 'Đúng rồi! Từ nụ cười đến lúc em giận dỗi, anh đều thương hết 🥰',
-      wrong: 'Gần đúng thôi… vì đáp án là TẤT CẢ đó em 😌',
+      q: 'Em bắt đầu có cảm tình với anh từ lúc nào?',
+      options: ['Lúc anh mang cơm cho em 🍱', 'Lúc đi xem phim 🎬', 'Lúc anh nhắn tin "em ăn chưa?" lúc 11 giờ đêm 🌙'],
+      answer: 0,
+      right: 'Chỉ là hộp cơm thôi — nhưng được thấy em cười là anh thấy đủ rồi 🍱🥹',
+      wrong: 'Thật ra là lúc anh mang cơm cho em đó 🍱 — em quên rồi à? 🥺',
     },
     {
-      q: 'Anh muốn ở bên em bao lâu?',
-      options: ['1 năm', '10 năm', 'Cả đời'],
+      q: 'Em muốn ở bên anh bao lâu?',
+      options: ['Hết hạn gói dùng thử người yêu 😂', 'Hết hạn hợp đồng yêu tạm thời ⌛', 'Cả đời này và mãi mãi về sau ♾️💞'],
       answer: 2,
-      right: 'Chính xác. Cả đời, và nếu có kiếp sau thì cũng là em 💞',
-      wrong: 'Ít quá à! Anh muốn cả đời cơ 😤💞',
+      right: 'Chính xác! Cả đời này và mãi mãi về sau nhé em ♾️💞',
+      wrong: 'Ít quá à! Anh muốn cả đời này và mãi mãi cơ 😤💞',
     },
   ],
   quizEnd: 'Em đúng {score}/{total} câu — nhưng với anh, em luôn là 10 điểm 💯',
+  quizPerfect: 'Em đúng hết! Anh biết mà — em thật sự tuyệt vời 🥹✨',
 
   /* 4. KỶ NIỆM — thay bằng ảnh của hai bạn, ví dụ 'images/anh-1.jpg' */
   memories: [
-    { img: IMG('1520854221256-17451cc331bf'), caption: 'Ngày đầu nắm tay' },
-    { img: IMG('1522673607200-164d1b6ce486'), caption: 'Những buổi hẹn hò' },
-    { img: IMG('1532712938310-34cb3982ef74'), caption: 'Những chuyến đi xa' },
-    { img: IMG('1591604466107-ec97de577aff'), caption: 'Và mọi khoảnh khắc có em' },
+    { img: '../images/photo_6327799549862286690_y.jpg', caption: 'Anh đang ngắm nhìn cả thế giới ...' }, 
+    { img: '../images/photo_6327799549862286691_y.jpg', caption: 'Nhìn đời bằng nửa con mắt ...' },
+    { img: '../images/photo_6327799549862286692_y.jpg', caption: 'Người đã đánh cắp trái tym anh ...' },
+    { img: '../images/photo_6327799549862286693_y.jpg', caption: 'Bắt được một bé thỏ xinh đẹp 🐰✨' },
+    { img: '../images/photo_6327799549862286694_y.jpg', caption: 'Hôn đi chờ chi ...' },
+    { img: '../images/photo_6327799549862286695_y.jpg', caption: 'Hạnh phúc giản đơn ...' },
+    { img: '../images/photo_6327799549862286696_y.jpg', caption: 'Và mãi mãi về sau' },
+    // { img: '../images/photo_6327799549862286697_y.jpg', caption: 'Và mãi mãi về sau' },
   ],
   memoriesEnd: 'Anh muốn có thêm thật nhiều, thật nhiều kỷ niệm nữa — cùng em.',
 
   /* 5. CÀO THẺ */
-  scratchTitle: 'Cào thử xem anh giấu gì nè ✨',
+  scratchTitle: 'Có bất ngờ nho nhỏ cho em… cùng xem nha 🎁',
   scratchSecret: 'Lấy anh nhé? 💍',
 
   /* 6. CÂU HỎI CẦU HÔN */
@@ -71,9 +73,9 @@ window.PROPOSAL = {
   noTexts: ['Không', 'Em chắc chưa?', 'Nghĩ lại đi mà 🥺', 'Anh buồn đó nha', 'Bấm nút kia kìa 👉', 'Hông bấm được đâu 😝'],
 
   /* 7. ĂN MỪNG */
-  yesTitle: '{to} đã đồng ý!',
-  yesLetter: 'Cảm ơn em đã đến bên anh, đã kiên nhẫn với anh và đã chọn anh.\nAnh hứa sẽ nắm tay em thật chặt — qua những ngày nắng, cả những ngày mưa.\nYêu em, hôm nay và mãi mãi.',
-  signature: '— {from} của em',
+  yesTitle: 'Em bé đã đồng ý!',
+  yesLetter: 'Cảm ơn em đã đến bên anh, đã kiên nhẫn với anh và đã chọn anh.\nAnh hứa sẽ nắm tay em thật chặt — qua những ngày nắng, cả những ngày mưa.\nVà dù cuộc đời có dài đến đâu, anh vẫn muốn kể hết phần còn lại — cùng em.',
+  signature: 'Anh iu của bé 💖',
   /* Nút gửi câu trả lời: điền số điện thoại chú rể để mở tin nhắn SMS soạn sẵn.
      Để '' thì dùng nút chia sẻ của điện thoại (Zalo, Messenger…). */
   replyPhone: '',

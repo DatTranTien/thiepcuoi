@@ -25,7 +25,7 @@
   <link rel="preload" href="../fonts/allura-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -70,7 +70,7 @@
 
     <!-- 4. KỶ NIỆM -->
     <section class="scene" data-scene="memories">
-      <p class="eyebrow">Những ngày có em</p>
+      <p class="eyebrow">Những kỷ niệm của chúng ta</p>
       <div class="stack" id="stack"></div>
       <p class="muted tap-hint" id="stackHint">Chạm hoặc vuốt ảnh để xem tiếp 👆</p>
       <div class="memories-end" id="memoriesEnd" hidden>
@@ -97,12 +97,43 @@
         <div class="rb-base"><div class="rb-cushion"></div></div>
         <svg class="rb-ring" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".45" stop-color="#e9c77b"/><stop offset="1" stop-color="#a87b2f"/></linearGradient>
-            <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d7f0ff"/><stop offset="1" stop-color="#9fd3ff"/></linearGradient>
+            <!-- Vòng vàng kim tinh xảo óng ánh -->
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="25%" stop-color="#ffd700"/>
+              <stop offset="50%" stop-color="#fff0aa"/>
+              <stop offset="75%" stop-color="#e6b800"/>
+              <stop offset="100%" stop-color="#996f00"/>
+            </linearGradient>
+            <!-- Kim cương lấp lánh phản quang 3D -->
+            <linearGradient id="gem-facets" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#e0f4ff"/>
+              <stop offset="70%" stop-color="#a6ddff"/>
+              <stop offset="100%" stop-color="#6bb8ff"/>
+            </linearGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
           </defs>
-          <ellipse cx="50" cy="66" rx="26" ry="24" fill="none" stroke="url(#gold)" stroke-width="7"/>
-          <path d="M38 40 L50 26 L62 40 L50 52 Z" fill="url(#gem)" stroke="#fff" stroke-width="1.5"/>
-          <path d="M38 40 H62 M50 26 L44 40 L50 52 L56 40 Z" fill="none" stroke="#bfe4ff" stroke-width="1"/>
+          <!-- Thân nhẫn vàng -->
+          <ellipse cx="50" cy="65" rx="27" ry="25" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="50" cy="65" rx="27" ry="25" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+          <!-- Chấu giữ đá -->
+          <polygon points="46,36 54,36 52,42 48,42" fill="url(#gold)"/>
+          <!-- Viên kim cương lộng lẫy đa giác -->
+          <g filter="url(#glow)">
+            <!-- Mặt bàn kim cương chính -->
+            <polygon points="35,36 65,36 50,15" fill="url(#gem-facets)" stroke="#ffffff" stroke-width="1.2"/>
+            <polygon points="50,15 42,27 50,36 58,27" fill="#ffffff" opacity="0.85"/>
+            <!-- Các giác cắt phản chiếu ánh sáng rực rỡ -->
+            <polygon points="35,36 44,48 50,36" fill="#75c2ff" opacity="0.7"/>
+            <polygon points="65,36 56,48 50,36" fill="#bfe3ff" opacity="0.9"/>
+            <polygon points="44,48 56,48 50,36" fill="#ffffff" opacity="0.95"/>
+            <!-- Điểm sáng chói lọi đỉnh kim cương -->
+            <circle cx="50" cy="18" r="2.5" fill="#ffffff"/>
+          </g>
         </svg>
         <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span>
       </div>
@@ -130,9 +161,9 @@
   </main>
 
   <div class="toast" id="toast" role="status"></div>
-  <audio id="bgm" loop preload="none"></audio>
+  <audio id="bgm" loop preload="auto" autoplay></audio>
 
-  <script src="config.js?v=3"></script>
-  <script src="app.js?v=2"></script>
+  <script src="config.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

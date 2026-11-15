@@ -174,19 +174,34 @@
      ================================================================== */
   const audio = $('#bgm');
   const musicBtn = $('#musicBtn');
-  let wantMusic = false;
+  let wantMusic = true;
   if (P.music) {
     audio.src = P.music;
     audio.volume = 0.6;
-    fetch(P.music, { method: 'HEAD' }).then((r) => { if (r.ok) musicBtn.hidden = false; }).catch(() => {});
+    audio.autoplay = true;
+    musicBtn.hidden = false;
     audio.addEventListener('play', () => musicBtn.classList.add('playing'));
     audio.addEventListener('pause', () => musicBtn.classList.remove('playing'));
     audio.addEventListener('error', () => { musicBtn.hidden = true; });
+
+    // Cố gắng tự phát ngay lập tức khi vừa vào trang
+    const tryAutoplay = () => {
+      audio.play().then(() => {
+        wantMusic = true;
+      }).catch(() => {
+        // Trình duyệt chặn autoplay khi chưa có tương tác
+      });
+    };
+    tryAutoplay();
+    window.addEventListener('DOMContentLoaded', tryAutoplay);
+    window.addEventListener('load', tryAutoplay);
   }
   const startMusic = () => {
-    if (!P.music || !audio.paused) return;
+    if (!P.music) return;
     wantMusic = true;
-    audio.play().catch(() => {});
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    }
   };
   musicBtn.onclick = () => {
     if (audio.paused) { wantMusic = true; audio.play().catch(() => {}); } else { wantMusic = false; audio.pause(); }
@@ -194,8 +209,18 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) audio.pause(); else if (wantMusic) audio.play().catch(() => {});
   });
-  // Lần chạm đầu tiên trên trang sẽ bật nhạc (trình duyệt điện thoại chặn tự phát)
-  addEventListener('pointerdown', startMusic, { once: true, capture: true });
+  // Kích hoạt phát nhạc ngay khi click/chạm vào bất kỳ điểm nào trên trang
+  const triggerAudio = () => {
+    if (!P.music) return;
+    wantMusic = true;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    }
+  };
+  ['click', 'pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, triggerAudio, true);
+    window.addEventListener(evt, triggerAudio, true);
+  });
 
   /* ==================================================================
      ĐIỀU HƯỚNG GIỮA CÁC CẢNH
@@ -252,6 +277,7 @@
     let code = '', wrongCount = 0, busy = false;
     const render = () => $$('i', pin).forEach((d, i) => d.classList.toggle('on', i < code.length));
     const press = (k) => {
+      startMusic();
       if (busy) return;
       vibrate(8);
       if (k === 'back') code = code.slice(0, -1);
@@ -368,7 +394,10 @@
       $('#qReply').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
     const end = () => {
-      const text = t(P.quizEnd).replace('{score}', score).replace('{total}', P.quiz.length);
+      const perfect = score === P.quiz.length;
+      const text = perfect && P.quizPerfect
+        ? t(P.quizPerfect)
+        : t(P.quizEnd).replace('{score}', score).replace('{total}', P.quiz.length);
       box.innerHTML = `<div style="font-size:56px;line-height:1">💯</div>
         <h2>${esc(text)}</h2>
         <button class="btn btn-rose" data-next>Tiếp tục 💕</button>`;
