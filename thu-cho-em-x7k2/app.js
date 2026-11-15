@@ -603,7 +603,6 @@
      ================================================================== */
   hooks.yes = () => {
     const d = new Date();
-    $('#yesTime').textContent = `Lúc ${pad(d.getHours())}:${pad(d.getMinutes())} · ngày ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
     try { localStorage.setItem('proposal-yes', d.toISOString()); } catch { /* bỏ qua */ }
     $('#noBtn').classList.remove('runaway');
     fx.show();
