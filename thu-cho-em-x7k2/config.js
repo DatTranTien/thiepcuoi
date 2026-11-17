@@ -27,15 +27,15 @@ window.PROPOSAL = {
   quiz: [
     {
       q: 'Lần đầu tiên mình gặp nhau là ở đâu?',
-      options: ['Tealove ☕', 'Sân vận động 🏟️', 'Siêu thị lúc 10 giờ đêm 🛒'],
-      answer: 0,
+      options: ['Siêu thị lúc 10 giờ đêm 🛒', 'Sân vận động 🏟️', 'Tealove ☕'],
+      answer: 2,
       right: 'Đúng rồi! Hôm đó em hẹn anh ở Tealove — và anh không biết rằng cái buổi tối đó lại thay đổi mọi thứ 🍵🥹',
       wrong: 'Sai rồi nha! Là Tealove đó — hôm đó chính em hẹn anh, chứ không phải tình cờ gì đâu 🍵💕',
     },
     {
       q: 'Em bắt đầu có cảm tình với anh từ lúc nào?',
-      options: ['Lúc anh mang cơm cho em 🍱', 'Lúc đi xem phim 🎬', 'Lúc anh nhắn tin "em ăn chưa?" lúc 11 giờ đêm 🌙'],
-      answer: 0,
+      options: ['Lúc anh nhắn tin "em ăn chưa?" lúc 11 giờ đêm 🌙', 'Lúc đi xem phim 🎬', 'Lúc anh mang cơm cho em 🍱'],
+      answer: 2,
       right: 'Chỉ là hộp cơm thôi — nhưng được thấy em cười là anh thấy đủ rồi 🍱🥹',
       wrong: 'Thật ra là lúc anh mang cơm cho em đó 🍱 — em quên rồi à? 🥺',
     },
