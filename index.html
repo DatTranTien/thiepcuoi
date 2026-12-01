@@ -9,8 +9,8 @@
   <meta property="og:title" content="Thiệp Cưới Online">
   <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của chúng mình.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1200&q=80&auto=format&fit=crop">
-  <meta name="theme-color" content="#7A161B">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%237A161B'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23E9D3A1' font-family='serif'%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#EADBC8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%236F5645'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23EAD9BC' font-family='serif'%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
   <!-- Tải trước font dùng ngay trên phong bì & trang bìa để trang hiện mượt, không giật -->
   <link rel="preload" href="fonts/allura-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/allura-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,36 +18,24 @@
   <link rel="preload" href="fonts/cormorant-garamond-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/be-vietnam-pro-300-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=14">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/fonts.css?v=28">
+  <link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body class="locked">
 
-  <!-- ============ 0. PHONG BÌ MỞ THIỆP ============ -->
-  <div class="envelope-screen" id="envelopeScreen">
-    <div class="env-lanterns" aria-hidden="true">
-      <span class="lantern l1"></span><span class="lantern l2"></span>
-    </div>
-    <div class="env-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="env-heading">
-      <p class="env-kicker">Thiệp mời cưới</p>
-      <p class="env-guest"><span data-bind="groom.name"></span> &amp; <span data-bind="bride.name"></span></p>
-    </div>
-
-    <div class="envelope" id="envelope" aria-hidden="true">
-      <div class="env-back"></div>
-      <div class="env-card">
-        <span class="env-card-sub">Save the date</span>
-        <div class="env-card-names">
-          <span data-bind="groom.name"></span>
-          <em>&amp;</em>
-          <span data-bind="bride.name"></span>
-        </div>
-        <span class="env-card-date" data-date="dots"></span>
+  <!-- ============ 0. MÀN MỞ THIỆP ============ -->
+  <div class="opener" id="opener">
+    <div class="op-card" id="opCard">
+      <div class="op-inside" aria-hidden="true"><span>Chúng mình<br>về chung một nhà</span></div>
+      <div class="op-cover">
+        <p class="op-mono" data-monogram></p>
+        <p class="op-kicker">Thiệp mời cưới</p>
+        <h2 class="op-names"><span data-bind="groom.name"></span><em>và</em><span data-bind="bride.name"></span></h2>
+        <p class="op-date"><b data-date="day"></b><i></i><b data-date="month"></b><i></i><b data-date="year"></b></p>
+        <p class="op-invite">Thân mời bạn đến chung vui</p>
+        <button class="op-btn" id="opBtn" type="button">Mở thiệp</button>
+        <img class="op-sprig l" src="images/nhanh-la.svg" alt=""><img class="op-sprig r" src="images/nhanh-la.svg" alt="">
       </div>
-      <div class="env-front"></div>
-      <div class="env-flap"></div>
-      <div class="env-seal"><span>囍</span></div>
     </div>
   </div>
 
@@ -57,126 +45,131 @@
   <header class="nav" id="nav">
     <a href="#home" class="nav-logo" data-monogram></a>
     <nav class="nav-links" id="navLinks">
-      <a href="#couple">Cô dâu &amp; Chú rể</a>
-      <a href="#story">Chuyện tình</a>
-      <a href="#events">Lễ cưới</a>
       <a href="#album">Album</a>
-      <a href="#wishes">Lời chúc</a>
+      <a href="#invite">Tiệc cưới</a>
       <a href="#gift">Mừng cưới</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Mở menu"><span></span><span></span><span></span></button>
   </header>
 
+  <div class="page">
   <main>
     <!-- ============ 1. TRANG BÌA ============ -->
     <section class="hero" id="home">
-      <div class="hero-slides" id="heroSlides"></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-frame"><i></i><i></i><i></i><i></i></div>
-      <div class="hero-content">
-        <p class="hero-kicker">Save the date</p>
-        <h1 class="hero-names">
-          <span data-bind="groom.name"></span>
-          <span class="amp">&amp;</span>
-          <span data-bind="bride.name"></span>
-        </h1>
-        <p class="hero-tag">Chúng mình về chung một nhà</p>
-        <div class="hero-date">
-          <span data-date="weekday"></span>
-          <i class="sep"></i>
-          <strong data-date="dots"></strong>
-          <i class="sep"></i>
-          <span data-date="time"></span>
-        </div>
-        <p class="hero-lunar">(Nhằm <span data-date="lunar"></span>)</p>
-      </div>
-      <a href="#intro" class="scroll-down" aria-label="Cuộn xuống"><span></span></a>
-    </section>
-
-    <!-- ============ 2. LỜI NGỎ ============ -->
-    <section class="section intro" id="intro">
-      <div class="container narrow">
-        <div class="song-hy reveal-zoom" aria-hidden="true">囍</div>
-        <blockquote class="verse reveal">
-          <p data-bind-html="quote.text"></p>
-          <cite data-bind="quote.source"></cite>
-        </blockquote>
-        <div class="divider reveal"></div>
-        <p class="intro-text reveal" data-bind="intro"></p>
-      </div>
-    </section>
-
-    <!-- ============ 3. HAI GIA ĐÌNH & CẶP ĐÔI ============ -->
-    <section class="section couple bg-paper" id="couple">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker">Groom &amp; Bride</span>
-          <h2>Cô dâu &amp; Chú rể</h2>
-          <div class="divider"></div>
-        </div>
-
-        <div class="families reveal">
-          <div class="family">
-            <h4>Nhà Trai</h4>
-            <p>Ông <b data-bind="groom.father"></b></p>
-            <p>Bà <b data-bind="groom.mother"></b></p>
-            <p class="addr" data-bind="groom.address"></p>
+      <img class="hero-bg" src="images/nen-hoa.svg" alt="">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="hero-kicker">Chúng mình cưới</p>
+          <h1 class="hero-names">
+            <span data-bind="groom.name"></span>
+            <span class="amp">&amp;</span>
+            <span data-bind="bride.name"></span>
+          </h1>
+          <p class="hero-tag">Về chung một nhà</p>
+          <div class="hero-date">
+            <span data-date="weekday"></span>
+            <i class="sep"></i>
+            <strong data-date="dots"></strong>
+            <i class="sep"></i>
+            <span data-date="time"></span>
           </div>
-          <div class="family-seal" aria-hidden="true"><span>囍</span></div>
-          <div class="family">
-            <h4>Nhà Gái</h4>
-            <p>Ông <b data-bind="bride.father"></b></p>
-            <p>Bà <b data-bind="bride.mother"></b></p>
-            <p class="addr" data-bind="bride.address"></p>
-          </div>
+          <p class="hero-lunar">(Nhằm <span data-date="lunar"></span>)</p>
         </div>
-
-        <p class="announce reveal">Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
-
-        <div class="couple-grid">
-          <article class="person reveal-left">
-            <div class="arch"><img data-img="groom.photo" data-pos="groom.photoPosition" alt="Chú rể" loading="lazy"></div>
-            <span class="person-role" data-bind="groom.order"></span>
-            <h3 data-bind="groom.fullName"></h3>
-            <p data-bind="groom.bio"></p>
-          </article>
-          <div class="couple-and reveal-zoom" aria-hidden="true">
-            <span>&amp;</span>
-          </div>
-          <article class="person reveal-right">
-            <div class="arch"><img data-img="bride.photo" data-pos="bride.photoPosition" alt="Cô dâu" loading="lazy"></div>
-            <span class="person-role" data-bind="bride.order"></span>
-            <h3 data-bind="bride.fullName"></h3>
-            <p data-bind="bride.bio"></p>
-          </article>
+        <div class="hero-prints">
+          <div class="print back"><img data-img="heroSmall" alt=""></div>
+          <div class="print front"><div class="hero-slides" id="heroSlides"></div></div>
+          <img class="hero-pampas" src="images/bong-lau.svg" alt="">
+          <div class="hero-seal" aria-hidden="true"><img src="images/dau-sap.svg" alt=""><span data-monogram></span></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 4. THƯ MỜI + LỊCH + ĐẾM NGƯỢC ============ -->
+    <!-- ============ 2. THÔNG TIN LỄ CƯỚI ============ -->
+    <section class="section news" id="news">
+      <img class="news-bg" src="images/nen-hoa.svg" alt="">
+      <div class="news-wrap">
+        <div class="news-card reveal">
+          <span class="kicker">Thông tin lễ cưới</span>
+          <h2 class="news-title">Tiệc Mừng</h2>
+          <div class="divider small"></div>
+
+          <div class="news-families">
+            <div>
+              <h3>Nhà trai</h3>
+              <p>Ông <b data-bind="groom.father"></b></p>
+              <p>Bà <b data-bind="groom.mother"></b></p>
+              <p class="addr" data-bind="groom.address"></p>
+            </div>
+            <div>
+              <h3>Nhà gái</h3>
+              <p>Ông <b data-bind="bride.father"></b></p>
+              <p>Bà <b data-bind="bride.mother"></b></p>
+              <p class="addr" data-bind="bride.address"></p>
+            </div>
+          </div>
+
+          <p class="news-lead">Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
+
+          <div class="news-names">
+            <p class="nm" data-bind="groom.fullName"></p>
+            <p class="od" data-bind="groom.order"></p>
+            <p class="amp">&amp;</p>
+            <p class="nm" data-bind="bride.fullName"></p>
+            <p class="od" data-bind="bride.order"></p>
+          </div>
+
+          <p class="news-lead">Hôn lễ được cử hành vào lúc</p>
+          <p class="news-time" data-date="time" data-from="ceremony.start"></p>
+          <div class="invite-date">
+            <span class="side" data-date="weekday" data-from="ceremony.start"></span>
+            <span class="day" data-date="day" data-from="ceremony.start"></span>
+            <span class="side">Tháng <span data-date="month" data-from="ceremony.start"></span><br><span data-date="year" data-from="ceremony.start"></span></span>
+          </div>
+          <p class="invite-lunar">(Tức <span data-date="lunar" data-from="ceremony.start"></span>)</p>
+          <!-- <p class="news-place">Tại <b data-bind="ceremony.place"></b><span data-bind="ceremony.address"></span></p> -->
+        </div>
+        <img class="news-leaf" src="images/nhanh-la.svg" alt="">
+        <img class="news-pampas" src="images/bong-lau.svg" alt="">
+      </div>
+    </section>
+
+    <!-- ============ 3. ALBUM (vòng quay) ============ -->
+    <section class="section album" id="album">
+      <div class="sec-head reveal">
+        <span class="kicker">Album ảnh</span>
+        <h2>Khoảnh khắc yêu thương</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="ring" id="gallery" role="group" aria-label="Album ảnh cưới"><div class="ring-stage" id="ringStage"></div></div>
+      <div class="ring-ctrl">
+        <button type="button" id="ringPrev" aria-label="Ảnh trước">‹</button>
+        <span id="ringCount"></span>
+        <button type="button" id="ringNext" aria-label="Ảnh sau">›</button>
+      </div>
+      <p class="ring-hint">Vuốt để xoay, chạm vào ảnh giữa để xem lớn</p>
+      <div class="container"><div class="video-wrap reveal" id="videoWrap" hidden></div></div>
+    </section>
+
+    <!-- ============ 4. THÔNG TIN TIỆC CƯỚI ============ -->
     <section class="section invite" id="invite">
       <div class="cloud-pattern" aria-hidden="true"></div>
       <div class="container">
-        <div class="invite-grid">
-          <div class="invite-card reveal-left">
+        <div class="party-wrap">
+          <div class="invite-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-            <span class="kicker">Thư mời</span>
-            <p class="invite-lead">Trân trọng kính mời</p>
-            <p class="invite-guest">Quý khách</p>
-            <p class="invite-text">tới dự bữa tiệc chung vui cùng gia đình chúng tôi</p>
-            <p class="invite-time">Vào lúc <b data-date="hourText"></b></p>
-            <div class="invite-date">
-              <span class="side" data-date="weekday"></span>
-              <span class="day" data-date="day"></span>
-              <span class="side">Tháng <span data-date="month"></span><br><span data-date="year"></span></span>
+            <span class="kicker">Thông tin tiệc cưới</span>
+            <h2 class="invite-guest">Tiệc mừng</h2>
+            <p class="invite-text">Trân trọng kính mời quý khách tới chung vui cùng gia đình chúng tôi</p>
+            <div class="party-times">
+              <div id="partyWelcome"><span>Đón khách</span><b data-date="time" data-from="mainEvent.welcome"></b></div>
+              <div><span>Khai tiệc</span><b data-date="time" data-from="mainEvent.start"></b></div>
             </div>
-            <p class="invite-lunar">(Nhằm <span data-date="lunar"></span>)</p>
-            <div class="divider small"></div>
-            <p class="invite-place"><b data-bind="mainEvent.place"></b><span data-bind="mainEvent.address"></span></p>
-            <p class="invite-honor">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi!</p>
-          </div>
-
-          <div class="invite-side reveal-right">
+            <div class="invite-date">
+              <span class="side" data-date="weekday" data-from="mainEvent.start"></span>
+              <span class="day" data-date="day" data-from="mainEvent.start"></span>
+              <span class="side">Tháng <span data-date="month" data-from="mainEvent.start"></span><br><span data-date="year" data-from="mainEvent.start"></span></span>
+            </div>
+            <p class="invite-lunar">(Nhằm <span data-date="lunar" data-from="mainEvent.start"></span>)</p>
             <div class="calendar" id="calendar"></div>
             <div class="countdown" id="countdown">
               <div class="cd-box"><b data-cd="d">00</b><span>Ngày</span></div>
@@ -185,122 +178,36 @@
               <div class="cd-box"><b data-cd="s">00</b><span>Giây</span></div>
             </div>
             <p class="cd-note" id="cdNote">đến ngày chúng mình nên duyên vợ chồng</p>
+            <div class="divider small"></div>
+            <p class="invite-place"><b data-bind="mainEvent.place"></b><span data-bind="mainEvent.address"></span></p>
           </div>
+          <img class="party-leaf" src="images/nhanh-la.svg" alt="">
+          <img class="party-pampas" src="images/bong-lau.svg" alt="">
         </div>
       </div>
     </section>
 
-    <!-- ============ 5. CHUYỆN TÌNH YÊU ============ -->
-    <section class="section story" id="story">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker">Our Love Story</span>
-          <h2>Chuyện tình yêu</h2>
-          <div class="divider"></div>
-        </div>
-        <div class="timeline" id="timeline"></div>
+    <!-- ============ 5. LỜI CẢM ƠN + MÃ QR ============ -->
+    <section class="thanks" id="thanks">
+      <div class="thanks-photo"><img data-img="footerImage" alt="Ảnh cưới" loading="lazy"></div>
+      <div class="thanks-content reveal">
+        <h2 class="thanks-script">Cảm ơn</h2>
+        <p class="thanks-text">Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi. Hẹn gặp bạn trong ngày vui của chúng tôi!</p>
+        <p class="thanks-names"><span data-bind="groom.name"></span> &amp; <span data-bind="bride.name"></span></p>
+        <p class="thanks-date" data-date="dots"></p>
       </div>
-    </section>
-
-    <!-- ============ 6. CÁC NGHI LỄ ============ -->
-    <section class="section events bg-paper" id="events">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker">Wedding Events</span>
-          <h2>Lễ cưới</h2>
-          <div class="divider"></div>
-          <p class="sec-sub">Theo nghi lễ truyền thống, hôn lễ của chúng mình được cử hành như sau</p>
+      <div class="gift" id="gift">
+        <div class="divider"></div>
+        <h3 class="gift-title">Hộp mừng cưới</h3>
+        <p class="gift-sub">Bạn cũng có thể gửi lời yêu thương qua đây</p>
+        <div class="gift-panel reveal">
+          <div class="gift-seal" aria-hidden="true"><img src="images/dau-sap.svg" alt=""><svg viewBox="0 0 24 24"><path d="M12 20s-6.6-4.1-8.4-8.2C2.4 8.9 4.3 6 7.2 6c1.9 0 3.4 1 4.8 2.7C13.4 7 14.9 6 16.8 6c2.9 0 4.8 2.9 3.6 5.8C18.6 15.9 12 20 12 20z"/></svg></div>
+          <div class="gift-grid" id="giftGrid"></div>
         </div>
-        <div class="event-grid" id="eventGrid"></div>
-
-        <div class="dresscode reveal" id="dresscode">
-          <h3>Trang phục gợi ý</h3>
-          <p data-bind="dressCode.note"></p>
-          <div class="swatches" id="swatches"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 7. ALBUM ============ -->
-    <section class="section album" id="album">
-      <div class="container wide">
-        <div class="sec-head reveal">
-          <span class="kicker">Wedding Album</span>
-          <h2>Khoảnh khắc yêu thương</h2>
-          <div class="divider"></div>
-        </div>
-        <div class="gallery" id="gallery"></div>
-        <div class="video-wrap reveal" id="videoWrap" hidden></div>
-      </div>
-    </section>
-
-    <!-- ============ 8. BẢN ĐỒ ============ -->
-    <section class="section map bg-paper" id="map">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker">Location</span>
-          <h2>Đường đến hạnh phúc</h2>
-          <div class="divider"></div>
-        </div>
-        <div class="map-tabs reveal" id="mapTabs"></div>
-        <div class="map-box reveal">
-          <iframe id="mapFrame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <div class="map-info" id="mapInfo"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 9. LỜI CHÚC ============ -->
-    <section class="section wishes" id="wishes">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker">Best Wishes</span>
-          <h2>Lời chúc yêu thương</h2>
-          <div class="divider"></div>
-          <p class="sec-sub">Gửi đôi lời chúc phúc tới cô dâu chú rể — chúng mình sẽ đọc từng dòng một</p>
-        </div>
-        <div class="wishes-grid">
-          <form class="wish-form reveal-left" id="wishForm" novalidate>
-            <input name="name" type="text" placeholder="Tên của bạn *" required maxlength="60">
-            <textarea name="message" rows="4" placeholder="Lời chúc của bạn *" required maxlength="500"></textarea>
-            <div class="chips" id="wishChips"></div>
-            <button class="btn btn-red btn-block" type="submit">Gửi lời chúc ♥</button>
-          </form>
-          <div class="wish-list-wrap reveal-right">
-            <div class="wish-count"><b id="wishCount">0</b> lời chúc yêu thương</div>
-            <div class="wish-list" id="wishList"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 10. MỪNG CƯỚI ============ -->
-    <section class="section gift bg-paper" id="gift">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker">Wedding Gift</span>
-          <h2>Hộp mừng cưới</h2>
-          <div class="divider"></div>
-          <p class="sec-sub">Sự hiện diện của bạn đã là món quà quý giá nhất. Nếu không thể đến chung vui, bạn có thể gửi gắm yêu thương qua đây.</p>
-        </div>
-        <div class="gift-grid" id="giftGrid"></div>
       </div>
     </section>
   </main>
-
-  <!-- ============ 11. LỜI CẢM ƠN ============ -->
-  <footer class="thanks" id="thanks">
-    <div class="thanks-bg" id="thanksBg"></div>
-    <div class="thanks-overlay"></div>
-    <div class="thanks-content reveal">
-      <p class="thanks-script">Thank you</p>
-      <p class="thanks-text">Cảm ơn bạn đã dành thời gian quý báu để đọc tấm thiệp này.<br>Hẹn gặp bạn trong ngày vui của chúng mình!</p>
-      <div class="divider light"></div>
-      <p class="thanks-names"><span data-bind="groom.name"></span> &amp; <span data-bind="bride.name"></span></p>
-      <p class="thanks-date" data-date="dots"></p>
-      <p class="thanks-tag" data-bind="hashtag"></p>
-    </div>
-  </footer>
+  </div>
 
   <!-- ============ NÚT NỔI ============ -->
   <div class="fabs">
@@ -327,8 +234,8 @@
   <div class="toast" id="toast" role="status"></div>
   <audio id="bgm" loop preload="none"></audio>
 
-  <script src="js/config.js?v=14"></script>
-  <script src="js/lunar.js?v=14"></script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/config.js?v=28"></script>
+  <script src="js/lunar.js?v=28"></script>
+  <script src="js/main.js?v=28"></script>
 </body>
 </html>

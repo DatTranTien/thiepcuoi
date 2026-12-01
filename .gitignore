@@ -2,3 +2,5 @@
 *.log
 .vercel
 node_modules/
+# Ảnh cưới gốc (rất nặng) — chỉ đưa lên bản nén trong images/album/
+images/DSC_*
