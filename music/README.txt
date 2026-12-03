@@ -1,2 +1,2 @@
-Đặt file nhạc nền vào đây với tên nhac-nen.m4a
-(hoặc đổi tên trong js/config.js → music)
+Nhạc nền: nhac-nen.m4a (đoạn điệp khúc "Beautiful In White" - Shane Filan, nén lại từ file gốc).
+Muốn đổi bài: chép file vào thư mục này rồi sửa dòng music trong js/config.js.

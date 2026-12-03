@@ -360,10 +360,15 @@ body.opened .hero-content > :nth-child(n + 4), body.opened .hero-prints > :nth-c
    4. THÔNG TIN TIỆC CƯỚI
    ================================================================== */
 .invite {
-  background: radial-gradient(ellipse at 30% 20%, #836854, var(--red) 45%, var(--red-deep) 100%);
-  color: var(--gold-light);
+  /* tông cát / latte ấm: cùng họ màu với nền trang, không còn nâu đậm lạc tông */
+  background:
+    linear-gradient(180deg, rgba(241, 230, 216, .55) 0, rgba(241, 230, 216, 0) 90px),
+    radial-gradient(ellipse at 30% 20%, #E4D2B6, #D4BC9B 50%, #C2A680 100%);
+  color: var(--red-deep);
 }
-.cloud-pattern { position: absolute; inset: 0; background: var(--clouds); opacity: .08; pointer-events: none; }
+.cloud-pattern { position: absolute; inset: 0; background: var(--clouds); opacity: .09; pointer-events: none; }
+.invite .cloud-pattern { opacity: .5; }
+.invite .invite-card { box-shadow: 0 1px 2px rgba(70, 52, 41, .18), 0 30px 50px -26px rgba(86, 62, 38, .5); }
 .invite-card {
   position: relative; text-align: center; color: var(--ink);
   background: var(--white) var(--noise);
@@ -407,8 +412,8 @@ body.opened .hero-content > :nth-child(n + 4), body.opened .hero-prints > :nth-c
 .party-times span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
 .party-times b { display: block; font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1.2; color: var(--red); }
 .invite-card .divider { margin-top: 10px; }
-.party-leaf { position: absolute; left: -5%; top: 56px; width: 20%; transform: scaleX(-1); rotate: -10deg; filter: drop-shadow(0 6px 6px rgba(40, 28, 20, .35)); pointer-events: none; }
-.party-pampas { position: absolute; right: -9%; bottom: -54px; width: 18%; transform: scaleX(-1); rotate: -4deg; filter: drop-shadow(0 8px 8px rgba(40, 28, 20, .4)); pointer-events: none; }
+.party-leaf { position: absolute; left: -5%; top: 56px; width: 20%; transform: scaleX(-1); rotate: -10deg; filter: brightness(.8) saturate(1.1) drop-shadow(0 6px 6px rgba(70, 52, 41, .3)); pointer-events: none; }
+.party-pampas { position: absolute; right: -9%; bottom: -54px; width: 18%; transform: scaleX(-1); rotate: -4deg; filter: brightness(.85) saturate(1.1) drop-shadow(0 8px 8px rgba(70, 52, 41, .3)); pointer-events: none; }
 /* Lịch và đếm ngược nằm ngay trong thẻ */
 .calendar { max-width: 330px; margin: 16px auto 0; padding: 10px 0 8px; border-top: 1px solid rgba(185, 154, 107, .6); border-bottom: 1px solid rgba(185, 154, 107, .6); }
 .cal-title { font-family: var(--script); font-size: 30px; line-height: 1.2; color: var(--red); }
