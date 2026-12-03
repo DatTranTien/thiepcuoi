@@ -41,12 +41,12 @@ window.WEDDING = {
   heroImages: [
     A(7475).src,
   ],
-  heroSmall: A(7725).thumb,            // ảnh in nhỏ phía sau
+  heroSmall: A(7493).thumb,            // ảnh in nhỏ phía sau (ảnh vẫy tay chào)
 
   /* ---------- NHẠC NỀN ----------
      Đặt file nhạc vào thư mục music/ rồi ghi đường dẫn tại đây.
      Để trống '' nếu không muốn dùng nhạc. */
-  music: 'music/nhac-nen.mp3',
+  music: 'music/nhac-nen.m4a',
 
   /* ---------- HAI LỄ HIỆN TRÊN THIỆP ----------
      ceremony: true → lễ ở trang 2 "Thông tin lễ cưới"
@@ -74,31 +74,21 @@ window.WEDDING = {
   /* ---------- ALBUM ẢNH (vòng quay) ----------
      Mỗi dòng một ảnh, theo thứ tự xuất hiện. A(số, 'căn khung') hoặc { src: 'đường/dẫn.jpg' } */
   gallery: [
-    A(7475),
-    A(7493),
-    A(7508, '55% 50%'),
-    A(7522),
-    A(7611),
-    A(7633),
-    A(7725),
-    A(7686),
-    A(7699),
-    A(7733),
-    A(7752),
-    A(7934, '45% 50%'),
-    A(7947),
-    A(7960, '50% 50%'),
-    A(7970, '50% 50%'),
-    A(7797, '58% 50%'),
-    A(7810),
-    A(7819),
-    A(7981),
-    A(8016),
-    A(8023),
-    A(8076),
-    A(8044, '48% 50%'),
-    A(8050, '52% 50%'),
-    A(8102, '58% 50%'),
+    A(7522),                 // rải cánh hoa
+    A(7686),                 // chỉ tay khoe nhẫn
+    A(7810),                 // xoay vòng khiêu vũ
+    A(7934, '45% 50%'),      // ôm nhau bên vách gỗ
+    A(8050, '52% 50%'),      // cười tít mắt, áo dài xanh
+    A(7611),                 // chú rể cười, cô dâu ngoảnh lại
+    A(7699),                 // cùng vẫy tay
+    A(7797, '58% 50%'),      // chú rể tạo dáng, cô dâu xách váy
+    A(7970, '50% 50%'),      // khoanh tay cười tươi
+    A(8023),                 // nắm tay nhìn nhau
+    A(7633),                 // chân dung cô dâu
+    A(7725),                 // vén voan
+    A(7960, '50% 50%'),      // nắm tay bên vách gỗ
+    A(8016),                 // chú rể bước qua, cô dâu đứng đợi
+    A(8076),                 // cô dâu ngồi ghế, chú rể đứng bên
   ],
 
   /* Video YouTube (chỉ ghi ID, ví dụ 'dQw4w9WgXcQ'). Để trống nếu không có. */

@@ -441,9 +441,32 @@
     addEventListener('resize', resize);
     ps = Array.from({ length: W < 700 ? 14 : 26 }, () => make(true));
 
+    /* Bụi vàng lấp lánh trôi lên nhẹ nhàng */
+    const mote = (init) => ({
+      x: Math.random() * W,
+      y: init ? Math.random() * H : H + 10 + Math.random() * 40,
+      r: 0.8 + Math.random() * 2.2,
+      vy: -(0.12 + Math.random() * 0.3),
+      sw: Math.random() * Math.PI * 2,
+      ws: 0.006 + Math.random() * 0.012,
+      tw: Math.random() * Math.PI * 2,
+      ts: 0.015 + Math.random() * 0.03,
+    });
+    const ms = Array.from({ length: W < 700 ? 16 : 34 }, () => mote(true));
+
     const draw = () => {
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
+      for (const m of ms) {
+        m.y += m.vy; m.sw += m.ws; m.tw += m.ts;
+        m.x += Math.sin(m.sw) * 0.35;
+        if (m.y < -10) Object.assign(m, mote(false));
+        const tw = 0.5 + 0.5 * Math.sin(m.tw);
+        ctx.fillStyle = `rgba(226, 190, 128, ${0.12 * tw})`;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 3.2, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = `rgba(244, 218, 164, ${0.35 + 0.5 * tw})`;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.2832); ctx.fill();
+      }
       for (const p of ps) {
         p.y += p.vy; p.sw += 0.012; p.fl += 0.025; p.rot += p.vr;
         p.x += p.vx + Math.sin(p.sw) * 0.5;

@@ -649,6 +649,29 @@ body { font-size: 15px; }
   .invite-date .day { font-size: 64px; }
 }
 
+/* ==================================================================
+   BAY BAY NHẸ NHÀNG: nhành lá, bông lau, dấu sáp, hoa nền
+   (chỉ đổi rotate / translate / margin nên không đè lên các hiệu ứng cũ)
+   ================================================================== */
+@keyframes sway { 0%, 100% { rotate: calc(var(--r, 0deg) - var(--a, 2deg)); } 50% { rotate: calc(var(--r, 0deg) + var(--a, 2deg)); } }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 12px -16px; } }
+@keyframes floatPrint { 0%, 100% { margin-top: 0; } 50% { margin-top: -8px; } }
+
+.hero-pampas { --r: -10deg; --a: 2.2deg; transform-origin: 30% 100%; animation: sway 7s ease-in-out infinite; will-change: rotate; }
+.news-pampas { --r: 4deg; --a: 2deg; transform-origin: 50% 100%; animation: sway 8s ease-in-out -2s infinite; will-change: rotate; }
+.party-pampas { --r: -4deg; --a: 2deg; transform-origin: 50% 100%; animation: sway 7.5s ease-in-out -4s infinite; will-change: rotate; }
+.news-leaf { --r: 8deg; --a: 3deg; transform-origin: 50% 100%; animation: sway 9s ease-in-out -1s infinite; }
+.party-leaf { --r: -10deg; --a: 3deg; transform-origin: 50% 100%; animation: sway 9s ease-in-out -5s infinite; }
+.op-sprig { --a: 2.5deg; animation: sway 8s ease-in-out infinite; }
+.op-sprig.r { animation-delay: -3s; }
+.hero-seal { --a: 4deg; animation: sway 6s ease-in-out -1.5s infinite; }
+.gift-seal { animation: bob 5s ease-in-out infinite; }
+.print.front { --r: 4deg; --a: .9deg; animation: sway 8s ease-in-out infinite, floatPrint 7s ease-in-out infinite; }
+.print.back { --r: -8deg; --a: 1.2deg; animation: sway 9s ease-in-out -3s infinite, floatPrint 8s ease-in-out -2s infinite; }
+.hero-bg { animation: drift 16s ease-in-out infinite; }
+.news-bg { animation: drift 18s ease-in-out -6s infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal, .reveal-left, .reveal-right, .reveal-zoom { opacity: 1; transform: none; }
