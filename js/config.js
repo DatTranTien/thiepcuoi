@@ -15,9 +15,9 @@ window.WEDDING = {
     name: 'Văn Quang',                 // Tên gọi hiển thị lớn
     fullName: 'Văn Quang',             // Họ tên đầy đủ, ví dụ 'Nguyễn Văn Quang'
     // order: 'Trưởng nam',               // Trưởng nam / Thứ nam / Út nam…
-    father: 'Trần Văn Hùng',
-    mother: 'Nguyễn Thị Lan',
-    address: 'Số 18 Phan Đình Phùng, Ba Đình, Hà Nội',
+    father: 'Bùi Văn Thịnh',
+    mother: 'Đỗ Thị Nhạt',
+    address: 'Xóm Chùa, Thôn Đình Tổ, Xã Quốc Oai, Hà Nội',
   },
 
   /* ---------- CÔ DÂU ---------- */
@@ -25,9 +25,9 @@ window.WEDDING = {
     name: 'Phương Anh',
     fullName: 'Phương Anh',            // Họ tên đầy đủ, ví dụ 'Trần Phương Anh'
     // order: 'Thứ nữ',
-    father: 'Lê Minh Đức',
-    mother: 'Phạm Thị Hoa',
-    address: 'Số 7 Ngõ Huế, Hai Bà Trưng, Hà Nội',
+    father: 'Nguyễn Hữu Dũng',
+    mother: 'Nguyễn Thị Mến',
+    address: 'Xóm 6, Thôn Yên Nội, Xã Hưng Đạo, Hà Nội',
   },
 
   /* ---------- NGÀY CHÍNH (dùng cho đếm ngược, thư mời, lịch) ---------- */
@@ -52,6 +52,16 @@ window.WEDDING = {
      ceremony: true → lễ ở trang 2 "Thông tin lễ cưới"
      main: true     → tiệc ở trang 4 "Thông tin tiệc cưới" */
   events: [
+    {
+      title: 'Lễ Thành Hôn',
+      ceremony: true,
+      start: '2026-12-27T11:00',        // trang 2 giữ nguyên giờ chính
+    },
+    {
+      title: 'Tiệc Cưới',
+      main: true,
+      start: '2026-12-26T16:30',        // trang 4: Thứ Bảy 26/12, khai tiệc 16:30
+    },
     // {
     //   title: 'Lễ Thành Hôn',
     //   ceremony: true,
@@ -74,21 +84,26 @@ window.WEDDING = {
   /* ---------- ALBUM ẢNH (vòng quay) ----------
      Mỗi dòng một ảnh, theo thứ tự xuất hiện. A(số, 'căn khung') hoặc { src: 'đường/dẫn.jpg' } */
   gallery: [
-    A(7522),                 // rải cánh hoa
-    A(7686),                 // chỉ tay khoe nhẫn
-    A(7810),                 // xoay vòng khiêu vũ
-    A(7934, '45% 50%'),      // ôm nhau bên vách gỗ
-    A(8050, '52% 50%'),      // cười tít mắt, áo dài xanh
-    A(7611),                 // chú rể cười, cô dâu ngoảnh lại
-    A(7699),                 // cùng vẫy tay
-    A(7797, '58% 50%'),      // chú rể tạo dáng, cô dâu xách váy
-    A(7970, '50% 50%'),      // khoanh tay cười tươi
-    A(8023),                 // nắm tay nhìn nhau
+    // Bộ 1: rèm kem, hoa trắng (vest đen, váy cưới)
+    A(7508, '55% 50%'),      // chú rể đứng đợi, cô dâu ôm hoa
     A(7633),                 // chân dung cô dâu
+    A(7752),                 // chân dung chú rể
+    A(7611),                 // chú rể cười, cô dâu ngoảnh lại
+    // Bộ 2: phông trắng, hoa hồng đỏ
     A(7725),                 // vén voan
-    A(7960, '50% 50%'),      // nắm tay bên vách gỗ
+    A(7686),                 // chỉ tay khoe nhẫn
+    A(7699),                 // cùng vẫy tay
+    // Bộ 3: vách gỗ (vest trắng)
+    A(7947),                 // đứng bên vách gỗ
+    A(7934, '45% 50%'),      // ôm nhau bên vách gỗ
+    // Bộ 4: rèm đỏ rượu vang
+    A(7819),                 // tạo dáng bên rèm đỏ
+    A(7810),                 // xoay vòng khiêu vũ
+    // Bộ 5: áo dài xanh, hoa sen
     A(8016),                 // chú rể bước qua, cô dâu đứng đợi
-    A(8076),                 // cô dâu ngồi ghế, chú rể đứng bên
+    A(8023),                 // nắm tay nhìn nhau
+    A(8102, '58% 50%'),      // nắm tay, cô dâu cầm sen
+    A(8050, '52% 50%'),      // cười tít mắt
   ],
 
   /* Video YouTube (chỉ ghi ID, ví dụ 'dQw4w9WgXcQ'). Để trống nếu không có. */

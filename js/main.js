@@ -109,8 +109,9 @@
 
   /* ---------- Lịch tháng ---------- */
   function calendar() {
-    if (!main) return;
-    const { y, m, d } = main;
+    const party = parseVN(C.mainEvent.start) || main;   // tim đánh dấu ngày tiệc
+    if (!party) return;
+    const { y, m, d } = party;
     const first = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7; // Thứ Hai đứng đầu
     const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
     let html = `<div class="cal-title">Tháng ${m} <span>${y}</span></div><div class="cal-grid">`;
@@ -411,7 +412,7 @@
     links.forEach((a) => { const s = $(a.getAttribute('href')); if (s) io.observe(s); });
   }
 
-  /* ---------- Lá rơi ---------- */
+  /* ---------- Lá rơi, bụi vàng và trái tim bay ---------- */
   function petals() {
     if (reduceMotion) return;
     const cv = $('#petals');
@@ -454,6 +455,49 @@
     });
     const ms = Array.from({ length: W < 700 ? 16 : 34 }, () => mote(true));
 
+    /* Trái tim bay lên, đung đưa và đập nhẹ */
+    const heartColors = [['#E7B9B0', '#C98B84'], ['#F0CFC4', '#D59E94'], ['#E3C39A', '#BF995F'], ['#D9A59B', '#B07468'], ['#F3DCD2', '#DDB1A5']];
+    const heart = (init, x, y) => ({
+      x: x ?? Math.random() * W,
+      y: y ?? (init ? Math.random() * H : H + 20 + Math.random() * 80),
+      s: x != null ? 4 + Math.random() * 6 : 5 + Math.random() * 9,
+      vy: -(0.35 + Math.random() * 0.75),
+      vx: x != null ? (Math.random() - 0.5) * 3.2 : 0,
+      sw: Math.random() * Math.PI * 2,
+      ws: 0.01 + Math.random() * 0.015,
+      rot: (Math.random() - 0.5) * 0.5,
+      beat: Math.random() * Math.PI * 2,
+      c: heartColors[(Math.random() * heartColors.length) | 0],
+      a: 0.5 + Math.random() * 0.4,
+      life: x != null ? 1 : Infinity,
+    });
+    const hs = Array.from({ length: W < 700 ? 18 : 32 }, () => heart(true));
+    const burst = [];   // tim bung ra khi chạm vào màn hình
+
+    const drawHeart = (h, alpha) => {
+      const k = h.s * (1 + 0.08 * Math.sin(h.beat));
+      ctx.save();
+      ctx.translate(h.x, h.y);
+      ctx.rotate(h.rot + Math.sin(h.sw) * 0.25);
+      ctx.globalAlpha = alpha;
+      const g = ctx.createLinearGradient(0, -k, 0, k);
+      g.addColorStop(0, h.c[0]); g.addColorStop(1, h.c[1]);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, k * 0.9);
+      ctx.bezierCurveTo(-k * 1.35, 0, -k * 0.75, -k * 1.15, 0, -k * 0.4);
+      ctx.bezierCurveTo(k * 0.75, -k * 1.15, k * 1.35, 0, 0, k * 0.9);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 255, 255, .45)';   // vệt sáng nhỏ
+      ctx.beginPath(); ctx.ellipse(-k * 0.42, -k * 0.38, k * 0.18, k * 0.11, -0.6, 0, 6.2832); ctx.fill();
+      ctx.restore();
+    };
+
+    addEventListener('pointerdown', (e) => {
+      for (let i = 0; i < 7; i++) burst.push(heart(false, e.clientX, e.clientY));
+      if (burst.length > 60) burst.splice(0, burst.length - 60);
+    }, { passive: true });
+
     const draw = () => {
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
@@ -485,6 +529,20 @@
         ctx.quadraticCurveTo(-p.r, 0, 0, -p.r * 1.25);
         ctx.fill();
         ctx.restore();
+      }
+      for (const h of hs) {
+        h.y += h.vy; h.sw += h.ws; h.beat += 0.06;
+        h.x += Math.sin(h.sw) * 0.45;
+        if (h.y < -30) Object.assign(h, heart(false));
+        const fade = Math.min(1, h.y / (H * 0.25));   // mờ dần khi lên gần đỉnh
+        drawHeart(h, h.a * Math.max(0, fade));
+      }
+      for (let i = burst.length - 1; i >= 0; i--) {
+        const h = burst[i];
+        h.x += h.vx; h.y += h.vy * 2.2; h.vx *= 0.96; h.sw += h.ws; h.beat += 0.12;
+        h.life -= 0.012;
+        if (h.life <= 0) { burst.splice(i, 1); continue; }
+        drawHeart(h, Math.min(1, h.life * 1.5) * 0.9);
       }
       requestAnimationFrame(draw);
     };
