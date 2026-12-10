@@ -31,7 +31,7 @@ window.WEDDING = {
   },
 
   /* ---------- NGÀY CHÍNH (dùng cho đếm ngược, thư mời, lịch) ---------- */
-  date: '2026-12-27T11:00',
+  date: '2026-12-27T13:00',
 
   /* Chữ lồng trên thanh menu */
   monogram: 'Q ♡ A',
@@ -55,7 +55,7 @@ window.WEDDING = {
     {
       title: 'Lễ Thành Hôn',
       ceremony: true,
-      start: '2026-12-27T11:00',        // trang 2 giữ nguyên giờ chính
+      start: '2026-12-27T13:00',        // trang 2 giữ nguyên giờ chính
     },
     {
       title: 'Tiệc Cưới',
